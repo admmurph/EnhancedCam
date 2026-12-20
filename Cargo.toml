@@ -1,0 +1,24 @@
+[package]
+name = "enhancedcam"
+version = "0.2.0"
+edition = "2024"
+description = "Vodka mod for GTA VI: phone camera zoom 0.5x-100x, picture shapes, fisheye, full-size photos, photo copies"
+publish = false
+
+[lib]
+name = "EnhancedCam"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[features]
+# The research pipe (probe = 1) and call logger: for development only.
+research = []
+
+[dependencies]
+jpeg-decoder = { version = "0.3", default-features = false }
+jpeg-encoder = "0.7"
